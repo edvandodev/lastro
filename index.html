@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7f3">
+  <meta name="description" content="Registre entradas e gastos e acompanhe seu saldo mensal com o Lastro.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Lastro">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+  <title>Lastro — Finanças pessoais</title>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="logo" viewBox="0 0 24 24"><path d="M4 17.5h16M5.5 13.5l5-5 3.3 3.3L19 6.5M14.7 6.5H19v4.3"/></symbol>
+    <symbol id="overview" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.55V21a2 2 0 0 1-4 0v-.08a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.63 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 0 1 0-4h.08a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.63a1.7 1.7 0 0 0 1-1.55V3a2 2 0 0 1 4 0v.08a1.7 1.7 0 0 0 1.03 1.55 1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.52 1H21a2 2 0 0 1 0 4h-.08a1.7 1.7 0 0 0-1.52 1Z"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+    <symbol id="eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18M10.6 6.1c.5-.1.9-.1 1.4-.1 6.4 0 10 6 10 6a16 16 0 0 1-2.8 3.2M6 7.9A17 17 0 0 0 2 12s3.6 6 10 6c1.5 0 2.8-.3 4-.8"/></symbol>
+    <symbol id="in" viewBox="0 0 24 24"><path d="M17.5 6.5 6.5 17.5m0-8v8h8"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="m6.5 17.5 11-11m-8 0h8v8"/></symbol>
+    <symbol id="wallet" viewBox="0 0 24 24"><path d="M20 8V6a2 2 0 0 0-2-2H6a3 3 0 0 0 0 6h13a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H6a3 3 0 0 1-3-3V7m18 6h-4a1.5 1.5 0 0 0 0 3h4"/></symbol>
+    <symbol id="medical" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-3 3v7m-3.5-3.5h7"/></symbol>
+    <symbol id="food" viewBox="0 0 24 24"><path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18M17 21V3c-2 1.8-3 4.2-3 7v3h3"/></symbol>
+    <symbol id="cart" viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h10.8l2.2-7H6"/><circle cx="9" cy="19" r="1"/><circle cx="17" cy="19" r="1"/></symbol>
+    <symbol id="car" viewBox="0 0 24 24"><path d="m5 11 1.4-4a2 2 0 0 1 1.9-1.4h7.4a2 2 0 0 1 1.9 1.4l1.4 4M5 11h14a2 2 0 0 1 2 2v4H3v-4a2 2 0 0 1 2-2Zm0 6v2m14-2v2M7 14h.01M17 14h.01"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm6 10v-6h6v6"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M20.8 8.6c0 4.5-8.8 9.5-8.8 9.5s-8.8-5-8.8-9.5A4.4 4.4 0 0 1 12 7.5a4.4 4.4 0 0 1 8.8 1.1Z"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2.8 14 9l6.2 2-6.2 2-2 6.2-2-6.2-6.2-2L10 9l2-6.2ZM19 15v5m-2.5-2.5h5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M5 16v4h14v-4"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16m-2 0-1 14H7L6 7m3 0V4h6v3m-5 4v6m4-6v6"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="#inicio" aria-label="Lastro, início"><span class="brand-icon"><svg><use href="#logo"/></svg></span><span>lastro<span class="brand-dot">.</span></span></a>
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="#inicio" data-view="inicio"><svg><use href="#overview"/></svg>Visão geral</a>
+        <a href="#lancamentos" data-view="lancamentos"><svg><use href="#list"/></svg>Lançamentos</a>
+      </nav>
+      <button class="icon-button settings-button" type="button" data-open="settings" aria-label="Ajustes"><svg><use href="#settings"/></svg></button>
+    </div>
+  </header>
+
+  <main class="main" id="main">
+    <div class="page-head">
+      <div><h1 id="page-title">Visão geral</h1><p id="page-subtitle">Prévia com valores de exemplo.</p></div>
+      <div class="page-actions">
+        <button class="button secondary month-button" type="button" data-open="period"><svg><use href="#calendar"/></svg><span id="month-label"></span><span id="month-short" aria-hidden="true"></span><svg class="small-icon"><use href="#chevron"/></svg></button>
+        <button class="button primary desktop-add" type="button" data-open="entry"><svg><use href="#plus"/></svg>Novo lançamento</button>
+      </div>
+    </div>
+
+    <section class="overview" id="overview-panel" aria-labelledby="page-title">
+      <div class="stats">
+        <article class="card balance">
+          <div class="balance-lines" aria-hidden="true"></div>
+          <div class="balance-top"><span class="balance-label"><svg><use href="#wallet"/></svg>Saldo do mês</span><button type="button" class="balance-toggle" id="balance-toggle" aria-label="Ocultar saldo" aria-pressed="false"><svg><use href="#eye"/></svg></button></div>
+          <div class="balance-bottom"><p class="balance-amount" id="balance-amount"></p><p class="balance-note">Entradas menos saídas</p></div>
+        </article>
+        <article class="card metric income-metric">
+          <div class="metric-top"><span class="metric-icon income"><svg><use href="#in"/></svg></span><h2>Entradas</h2></div>
+          <div><p class="metric-amount" id="income-total"></p><p class="metric-count" id="income-count"></p></div>
+        </article>
+        <article class="card metric expense-metric">
+          <div class="metric-top"><span class="metric-icon expense"><svg><use href="#out"/></svg></span><h2>Saídas</h2></div>
+          <div><p class="metric-amount" id="expense-total"></p><p class="metric-count" id="expense-count"></p></div>
+        </article>
+      </div>
+
+      <div class="details-grid">
+        <section class="card chart-card" aria-labelledby="chart-title">
+          <div class="section-heading"><div><h2 id="chart-title">Movimentação</h2><p>Entradas e saídas ao longo do mês</p></div></div>
+          <div class="chart-legend"><span><i class="legend-dot income-dot"></i>Entradas</span><span><i class="legend-dot expense-dot"></i>Saídas</span></div>
+          <div id="chart" class="chart"></div>
+          <p class="chart-detail" id="chart-detail" aria-live="polite" hidden></p>
+        </section>
+        <section class="card activity" aria-labelledby="recent-title">
+          <div class="section-heading activity-heading"><div><h2 id="recent-title">Últimos lançamentos</h2><p>Movimentações do mês</p></div><a class="view-all" href="#lancamentos">Ver todos</a></div>
+          <div id="recent-list" class="entries"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="card history" id="history-panel" hidden aria-label="Histórico do mês">
+      <div class="history-head">
+        <div class="filters" role="group" aria-label="Filtrar lançamentos">
+          <button type="button" data-filter="all" aria-pressed="true">Todos</button>
+          <button type="button" data-filter="income" aria-pressed="false">Entradas</button>
+          <button type="button" data-filter="expense" aria-pressed="false">Saídas</button>
+        </div>
+        <span id="history-count" class="history-count"></span>
+      </div>
+      <div id="history-list" class="entries"></div>
+    </section>
+
+    <aside class="demo-banner" id="demo-banner" aria-label="Modo demonstração">
+      <span class="demo-icon"><svg><use href="#spark"/></svg></span>
+      <div><strong>Você está vendo uma demonstração</strong><p>Os valores de exemplo somem quando você começar.</p></div>
+      <button class="button secondary demo-start" type="button" id="start-empty">Começar do zero</button>
+    </aside>
+    <footer class="app-footer"><svg><use href="#phone"/></svg>Seus dados ficam neste dispositivo.</footer>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Navegação principal">
+    <a href="#inicio" data-view="inicio"><svg><use href="#overview"/></svg>Visão geral</a>
+    <button class="mobile-add" type="button" data-open="entry" aria-label="Novo lançamento"><span><svg><use href="#plus"/></svg></span>Novo</button>
+    <a href="#lancamentos" data-view="lancamentos"><svg><use href="#list"/></svg>Lançamentos</a>
+  </nav>
+
+  <dialog class="sheet" id="entry-dialog" aria-labelledby="entry-title">
+    <div class="sheet-head"><h2 id="entry-title">Novo lançamento</h2><button class="icon-button close-button" type="button" data-close aria-label="Fechar"><svg><use href="#close"/></svg></button></div>
+    <form id="entry-form">
+      <fieldset class="type-switch"><legend class="sr-only">Tipo de lançamento</legend>
+        <label><input type="radio" name="type" value="expense" checked><span><svg><use href="#out"/></svg>Saída</span></label>
+        <label><input type="radio" name="type" value="income"><span><svg><use href="#in"/></svg>Entrada</span></label>
+      </fieldset>
+      <label class="field amount-field" for="entry-amount"><span>Valor</span><span class="money-input"><span aria-hidden="true">R$</span><input id="entry-amount" name="amount" inputmode="decimal" type="text" placeholder="0,00" required maxlength="16" autocomplete="off"></span></label>
+      <label class="field" for="entry-name"><span>Descrição</span><input id="entry-name" name="name" type="text" placeholder="Ex.: Mercado" maxlength="64" required autocomplete="off"></label>
+      <div class="field-row">
+        <label class="field" for="entry-category"><span>Categoria</span><span class="select-wrap"><select id="entry-category" name="category" required></select><svg><use href="#chevron"/></svg></span></label>
+        <label class="field" for="entry-date"><span>Data</span><input id="entry-date" name="date" type="date" required min="1900-01-01" max="2199-12-31"></label>
+      </div>
+      <p class="form-note" id="entry-demo-note">O primeiro lançamento substitui os exemplos.</p>
+      <p class="form-error" id="entry-error" role="alert" hidden></p>
+      <button class="button primary save-button" type="submit" id="entry-save">Salvar lançamento</button>
+      <button class="button delete-button" type="button" id="entry-delete" hidden><svg><use href="#trash"/></svg>Excluir lançamento</button>
+    </form>
+    <div id="delete-confirm" hidden><p>Excluir <strong id="delete-name"></strong> do seu histórico?</p><div class="confirm-actions"><button class="button secondary" type="button" id="delete-cancel">Cancelar</button><button class="button danger" type="button" id="delete-apply">Excluir</button></div><p class="form-error" id="delete-error" role="alert" hidden></p></div>
+  </dialog>
+
+  <dialog class="sheet period-sheet" id="period-dialog" aria-labelledby="period-title">
+    <div class="sheet-head"><h2 id="period-title">Escolher mês</h2><button class="icon-button close-button" type="button" data-close aria-label="Fechar"><svg><use href="#close"/></svg></button></div>
+    <div class="period-year"><button class="icon-button" id="prev-year" type="button" aria-label="Ano anterior"><svg class="chevron-left"><use href="#chevron"/></svg></button><strong id="period-year"></strong><button class="icon-button" id="next-year" type="button" aria-label="Ano seguinte"><svg class="chevron-right"><use href="#chevron"/></svg></button></div>
+    <div class="months" id="period-months"></div>
+    <button class="button secondary today-button" type="button" id="current-month">Voltar ao mês atual</button>
+  </dialog>
+
+  <dialog class="sheet" id="settings-dialog" aria-labelledby="settings-title">
+    <div class="sheet-head"><h2 id="settings-title">Ajustes</h2><button class="icon-button close-button" type="button" data-close aria-label="Fechar"><svg><use href="#close"/></svg></button></div>
+    <div class="settings-section">
+      <span class="metric-icon income"><svg><use href="#phone"/></svg></span><div><h3>Adicionar ao iPhone</h3><p>No Safari, abra Compartilhar e toque em <b>Adicionar à Tela de Início</b>. Se aparecer, ative <b>Abrir como App da Web</b> e toque em Adicionar.</p></div>
+    </div>
+    <div class="settings-section backup-section">
+      <span class="metric-icon neutral"><svg><use href="#wallet"/></svg></span><div><h3>Cópia de segurança</h3><p>Os lançamentos ficam neste dispositivo. Exporte uma cópia se for trocar de aparelho ou limpar os dados.</p></div>
+    </div>
+    <div class="settings-actions"><button class="button secondary" type="button" id="export-button"><svg><use href="#download"/></svg>Exportar</button><button class="button secondary" type="button" id="import-button"><svg><use href="#upload"/></svg>Importar</button><input id="import-file" type="file" accept=".json,application/json" hidden></div>
+    <p class="form-error" id="settings-error" role="alert" hidden></p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
